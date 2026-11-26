@@ -1,0 +1,340 @@
+{
+  "version": "1.0",
+  "generado": "2026-11-24 19:13",
+  "dataset": {
+    "archivo": "data/raw/aforos_cajamarca.csv",
+    "registros": 4212,
+    "dias": 27,
+    "desde": "2023-05-16",
+    "hasta": "2023-06-11",
+    "intervalo_min": 15,
+    "hora_inicio": 7.0,
+    "hora_fin": 19.75,
+    "naturaleza": "Dataset secundario reconstruido (semisintético) a partir de aforos de referencia; clima de Open-Meteo",
+    "particion": {
+      "entrenamiento": [
+        "2023-05-16",
+        "2023-06-02"
+      ],
+      "validacion": [
+        "2023-06-03",
+        "2023-06-06"
+      ],
+      "prueba": [
+        "2023-06-07",
+        "2023-06-11"
+      ]
+    }
+  },
+  "modelo_final": {
+    "nombre": "XGBoost (calendario)",
+    "archivo": "modelos/xgb_final.json",
+    "variables": [
+      "hora",
+      "dia_0",
+      "dia_1",
+      "dia_2",
+      "dia_3",
+      "dia_4",
+      "dia_5",
+      "dia_6",
+      "via_atahualpa",
+      "via_hoyos_rubio",
+      "via_los_heroes"
+    ],
+    "conjunto": "Calendario",
+    "hiperparametros": {
+      "learning_rate": 0.05,
+      "max_depth": 7,
+      "subsample": 0.8,
+      "reg_lambda": 1,
+      "n_estimators": 306,
+      "variables": [
+        "hora",
+        "dia_0",
+        "dia_1",
+        "dia_2",
+        "dia_3",
+        "dia_4",
+        "dia_5",
+        "dia_6",
+        "via_atahualpa",
+        "via_hoyos_rubio",
+        "via_los_heroes"
+      ]
+    }
+  },
+  "via_columnas": {
+    "Av. Atahualpa": "via_atahualpa",
+    "Av. Hoyos Rubio": "via_hoyos_rubio",
+    "Av. Los Héroes": "via_los_heroes"
+  },
+  "umbrales": {
+    "Av. Atahualpa": {
+      "P50": 376.0,
+      "P85": 412.0
+    },
+    "Av. Hoyos Rubio": {
+      "P50": 702.0,
+      "P85": 801.75
+    },
+    "Av. Los Héroes": {
+      "P50": 375.0,
+      "P85": 404.0
+    }
+  },
+  "rango_entrenamiento": {
+    "Av. Atahualpa": {
+      "min": 257,
+      "max": 492
+    },
+    "Av. Hoyos Rubio": {
+      "min": 383,
+      "max": 951
+    },
+    "Av. Los Héroes": {
+      "min": 280,
+      "max": 458
+    }
+  },
+  "margen_alerta": 0.01,
+  "comparacion_prueba": {
+    "Persistencia": {
+      "RMSE val": 37.5338,
+      "R2": 0.9379,
+      "MAPE": 6.8851,
+      "MAE": 30.7903,
+      "RMSE": 38.862,
+      "Brecha %": 3.5388,
+      "Mejora vs RL %": -26.2206
+    },
+    "Regresión lineal": {
+      "RMSE val": 34.5002,
+      "R2": 0.961,
+      "MAPE": 5.1042,
+      "MAE": 23.3984,
+      "RMSE": 30.789,
+      "Brecha %": 10.757,
+      "Mejora vs RL %": 0.0
+    },
+    "Random Forest": {
+      "RMSE val": 23.9857,
+      "R2": 0.9804,
+      "MAPE": 3.555,
+      "MAE": 16.1666,
+      "RMSE": 21.8342,
+      "Brecha %": 8.9698,
+      "Mejora vs RL %": 29.0843
+    },
+    "XGBoost": {
+      "RMSE val": 22.8762,
+      "R2": 0.9818,
+      "MAPE": 3.4937,
+      "MAE": 15.8148,
+      "RMSE": 21.0602,
+      "Brecha %": 7.9387,
+      "Mejora vs RL %": 31.5984
+    },
+    "LSTM": {
+      "RMSE val": 32.859,
+      "R2": 0.9553,
+      "MAPE": 5.5982,
+      "MAE": 25.0913,
+      "RMSE": 32.965,
+      "Brecha %": 0.3228,
+      "Mejora vs RL %": -7.0677
+    },
+    "XGBoost (calendario)": {
+      "RMSE val": 16.5839,
+      "R2": 0.9884,
+      "MAPE": 2.871,
+      "MAE": 12.8351,
+      "RMSE": 16.8144,
+      "Brecha %": 1.3898,
+      "Mejora vs RL %": 45.3883
+    }
+  },
+  "seleccion_variables": {
+    "Completo": {
+      "Variables": 18.0,
+      "RMSE val": 22.8762,
+      "R2": 0.9818,
+      "MAPE": 3.4937,
+      "MAE": 15.8148,
+      "RMSE": 21.0602,
+      "R2 Atahualpa": 0.8661,
+      "R2 Hoyos Rubio": 0.9422,
+      "R2 Los Héroes": 0.7278
+    },
+    "Sin clima": {
+      "Variables": 16.0,
+      "RMSE val": 22.3236,
+      "R2": 0.9821,
+      "MAPE": 3.45,
+      "MAE": 15.6987,
+      "RMSE": 20.8568,
+      "R2 Atahualpa": 0.8711,
+      "R2 Hoyos Rubio": 0.9428,
+      "R2 Los Héroes": 0.7356
+    },
+    "Calendario + clima": {
+      "Variables": 13.0,
+      "RMSE val": 19.0678,
+      "R2": 0.984,
+      "MAPE": 3.3035,
+      "MAE": 15.0559,
+      "RMSE": 19.7518,
+      "R2 Atahualpa": 0.8862,
+      "R2 Hoyos Rubio": 0.9482,
+      "R2 Los Héroes": 0.7672
+    },
+    "Calendario": {
+      "Variables": 11.0,
+      "RMSE val": 16.9005,
+      "R2": 0.9883,
+      "MAPE": 2.8537,
+      "MAE": 12.7881,
+      "RMSE": 16.8685,
+      "R2 Atahualpa": 0.8987,
+      "R2 Hoyos Rubio": 0.9662,
+      "R2 Los Héroes": 0.8094
+    }
+  },
+  "por_corredor": {
+    "Av. Atahualpa": {
+      "R2": 0.8976,
+      "MAPE": 3.2256,
+      "MAE": 11.5176,
+      "RMSE": 14.2372
+    },
+    "Av. Hoyos Rubio": {
+      "R2": 0.9669,
+      "MAPE": 2.5608,
+      "MAE": 16.6896,
+      "RMSE": 21.5575
+    },
+    "Av. Los Héroes": {
+      "R2": 0.8065,
+      "MAPE": 2.8266,
+      "MAE": 10.2982,
+      "RMSE": 13.4442
+    }
+  },
+  "dias_prueba_completos": {
+    "R2": 0.9888,
+    "MAPE": 2.9065,
+    "MAE": 13.0136,
+    "RMSE": 17.0112
+  },
+  "clasificacion_alto": {
+    "positivos_prueba": 82,
+    "estandar": {
+      "Precisión": 83.3333,
+      "Recall": 73.1707,
+      "F1": 77.9221,
+      "Alertas": 72.0
+    },
+    "alerta_calibrada": {
+      "Precisión": 70.7865,
+      "Recall": 76.8293,
+      "F1": 73.6842,
+      "Alertas": 89.0
+    },
+    "exactitud_tres_niveles": 0.8514
+  },
+  "horizontes": {
+    "XGBoost con rezagos, +15 min": {
+      "R2": 0.9815,
+      "MAPE": 3.5171,
+      "MAE": 15.998,
+      "RMSE": 21.1895,
+      "R2 persistencia": 0.9379
+    },
+    "XGBoost con rezagos, +30 min": {
+      "R2": 0.9813,
+      "MAPE": 3.4561,
+      "MAE": 15.6768,
+      "RMSE": 21.3299,
+      "R2 persistencia": 0.915
+    },
+    "XGBoost con rezagos, +60 min": {
+      "R2": 0.982,
+      "MAPE": 3.4535,
+      "MAE": 15.5937,
+      "RMSE": 20.8998,
+      "R2 persistencia": 0.8809
+    },
+    "XGBoost (calendario), cualquier horizonte": {
+      "R2": 0.9884,
+      "MAPE": 2.871,
+      "MAE": 12.8351,
+      "RMSE": 16.8144,
+      "R2 persistencia": null
+    }
+  },
+  "hiperparametros": {
+    "Regresión lineal": "predictores estandarizados; mínimos cuadrados ordinarios",
+    "Random Forest": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 500
+    },
+    "XGBoost": {
+      "learning_rate": 0.01,
+      "max_depth": 7,
+      "subsample": 0.8,
+      "reg_lambda": 1,
+      "n_estimators": 1000
+    },
+    "LSTM": {
+      "ventana": 8,
+      "unidades": 64,
+      "dropout": 0.1,
+      "semilla_mediana": 31415
+    },
+    "XGBoost (calendario)": {
+      "learning_rate": 0.05,
+      "max_depth": 7,
+      "subsample": 0.8,
+      "reg_lambda": 1,
+      "n_estimators": 306,
+      "variables": [
+        "hora",
+        "dia_0",
+        "dia_1",
+        "dia_2",
+        "dia_3",
+        "dia_4",
+        "dia_5",
+        "dia_6",
+        "via_atahualpa",
+        "via_hoyos_rubio",
+        "via_los_heroes"
+      ]
+    }
+  },
+  "lstm": {
+    "configuracion": {
+      "ventana": 8,
+      "unidades": 64,
+      "dropout": 0.1,
+      "semilla_mediana": 31415
+    },
+    "R2_mean": 0.9564,
+    "R2_std": 0.0036,
+    "MAPE_mean": 5.4469,
+    "MAPE_std": 0.2537,
+    "MAE_mean": 24.7164,
+    "MAE_std": 1.1199,
+    "RMSE_mean": 32.5212,
+    "RMSE_std": 1.3828
+  },
+  "latencia_ms": 2.1918,
+  "versiones": {
+    "python": "3.13.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "tensorflow": "2.21.0"
+  }
+}
